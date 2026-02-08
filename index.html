@@ -1,0 +1,1494 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>REGAIN Homepage｜スポーツ・ウェルネス事業者のためのHP制作</title>
+<meta name="description" content="制作会社への月額管理費ゼロ。AI×自走で、あなたのHPを最速・最安で手に入れる。REGAIN Homepage">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+/* ============================================
+   RESET & BASE
+   ============================================ */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;font-size:16px}
+body{
+  font-family:'Noto Sans JP','Helvetica Neue',Arial,sans-serif;
+  background:#0D0D0D;
+  color:#FFFFFF;
+  line-height:1.8;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+
+/* ============================================
+   UTILITY
+   ============================================ */
+.container{max-width:1100px;margin:0 auto;padding:0 24px}
+.section{padding:100px 0}
+.section-label{
+  font-size:.75rem;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  color:#D7003A;
+  margin-bottom:12px;
+  font-weight:700;
+}
+.section-title{
+  font-size:clamp(1.6rem,4vw,2.6rem);
+  font-weight:900;
+  line-height:1.3;
+  margin-bottom:20px;
+}
+.section-sub{
+  color:#aaa;
+  font-size:1rem;
+  max-width:640px;
+  margin-bottom:48px;
+}
+.accent{color:#D7003A}
+.btn{
+  display:inline-block;
+  background:#D7003A;
+  color:#fff;
+  font-weight:700;
+  font-size:1rem;
+  padding:16px 40px;
+  border-radius:4px;
+  border:none;
+  cursor:pointer;
+  transition:transform .25s,box-shadow .25s;
+  text-align:center;
+}
+.btn:hover{
+  transform:translateY(-2px) scale(1.03);
+  box-shadow:0 0 30px rgba(215,0,58,.5);
+}
+.btn-outline{
+  background:transparent;
+  border:2px solid #D7003A;
+  color:#D7003A;
+}
+.btn-outline:hover{
+  background:#D7003A;
+  color:#fff;
+}
+.btn-sm{padding:12px 28px;font-size:.9rem}
+
+/* ============================================
+   ANIMATIONS (scroll reveal)
+   ============================================ */
+.reveal{
+  opacity:0;
+  transform:translateY(40px);
+  transition:opacity .7s ease,transform .7s ease;
+}
+.reveal.visible{
+  opacity:1;
+  transform:translateY(0);
+}
+.reveal-left{
+  opacity:0;
+  transform:translateX(-60px);
+  transition:opacity .7s ease,transform .7s ease;
+}
+.reveal-left.visible{
+  opacity:1;
+  transform:translateX(0);
+}
+.reveal-right{
+  opacity:0;
+  transform:translateX(60px);
+  transition:opacity .7s ease,transform .7s ease;
+}
+.reveal-right.visible{
+  opacity:1;
+  transform:translateX(0);
+}
+
+/* ============================================
+   STICKY MINI CTA
+   ============================================ */
+.sticky-cta{
+  position:fixed;
+  top:0;left:0;right:0;
+  z-index:1000;
+  background:rgba(13,13,13,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid rgba(215,0,58,.3);
+  padding:10px 24px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  transform:translateY(-100%);
+  transition:transform .4s ease;
+}
+.sticky-cta.show{transform:translateY(0)}
+.sticky-cta-logo{font-weight:900;font-size:1rem;letter-spacing:.05em}
+.sticky-cta-logo span{color:#D7003A}
+.sticky-cta .btn{padding:8px 24px;font-size:.85rem}
+
+/* ============================================
+   HERO
+   ============================================ */
+.hero{
+  position:relative;
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  overflow:hidden;
+}
+.hero-bg{
+  position:absolute;
+  inset:0;
+  z-index:0;
+}
+.hero-bg canvas{
+  width:100%;
+  height:100%;
+  display:block;
+}
+.hero-glow{
+  position:absolute;
+  width:500px;height:500px;
+  background:radial-gradient(circle,rgba(215,0,58,.25) 0%,transparent 70%);
+  top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  animation:glowPulse 4s ease-in-out infinite;
+  z-index:1;
+}
+@keyframes glowPulse{
+  0%,100%{opacity:.6;transform:translate(-50%,-50%) scale(1)}
+  50%{opacity:1;transform:translate(-50%,-50%) scale(1.15)}
+}
+.hero-content{
+  position:relative;
+  z-index:2;
+  max-width:800px;
+  padding:0 24px;
+}
+.hero-eyecatch{
+  font-size:.8rem;
+  letter-spacing:.3em;
+  color:#D7003A;
+  text-transform:uppercase;
+  margin-bottom:24px;
+  font-weight:700;
+}
+.hero-title{
+  font-size:clamp(1.8rem,5vw,3.2rem);
+  font-weight:900;
+  line-height:1.25;
+  margin-bottom:24px;
+}
+.hero-title .line{display:block}
+.hero-sub{
+  font-size:clamp(.95rem,2vw,1.15rem);
+  color:#ccc;
+  margin-bottom:40px;
+  line-height:1.9;
+}
+.hero-buttons{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.hero-scroll{
+  position:absolute;
+  bottom:32px;
+  left:50%;
+  transform:translateX(-50%);
+  z-index:2;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:8px;
+  font-size:.7rem;
+  letter-spacing:.15em;
+  color:#666;
+}
+.hero-scroll-line{
+  width:1px;
+  height:40px;
+  background:linear-gradient(to bottom,#D7003A,transparent);
+  animation:scrollLine 2s infinite;
+}
+@keyframes scrollLine{
+  0%{opacity:1;transform:scaleY(1)}
+  50%{opacity:.3;transform:scaleY(.5)}
+  100%{opacity:1;transform:scaleY(1)}
+}
+
+/* ============================================
+   PAIN
+   ============================================ */
+.pain{background:#0a0a0a}
+.pain-cards{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:24px;
+  margin-bottom:48px;
+}
+.pain-card{
+  background:linear-gradient(135deg,#141414,#1a1a1a);
+  border:1px solid #222;
+  border-radius:8px;
+  padding:36px 28px;
+  text-align:center;
+  transition:border-color .3s,transform .3s;
+}
+.pain-card:hover{
+  border-color:#D7003A;
+  transform:translateY(-4px);
+}
+.pain-icon{
+  font-size:2.4rem;
+  margin-bottom:16px;
+  display:block;
+}
+.pain-card h3{
+  font-size:1.15rem;
+  font-weight:900;
+  margin-bottom:10px;
+}
+.pain-card p{
+  font-size:.9rem;
+  color:#999;
+  line-height:1.7;
+}
+.cost-compare{
+  background:#141414;
+  border:1px solid #222;
+  border-radius:8px;
+  padding:40px 32px;
+  text-align:center;
+}
+.cost-compare h3{
+  font-size:1.1rem;
+  margin-bottom:24px;
+  color:#aaa;
+}
+.cost-number{
+  font-size:clamp(2.4rem,6vw,4rem);
+  font-weight:900;
+  color:#D7003A;
+  line-height:1;
+}
+.cost-number .yen{font-size:.5em;vertical-align:top}
+.cost-label{
+  font-size:.9rem;
+  color:#888;
+  margin-top:8px;
+}
+.cost-after{
+  margin-top:20px;
+  font-size:1.2rem;
+  font-weight:700;
+}
+.cost-after .zero{
+  font-size:clamp(2rem,5vw,3rem);
+  color:#00c853;
+  font-weight:900;
+}
+
+/* ============================================
+   SOLUTION
+   ============================================ */
+.solution-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:48px;
+  align-items:center;
+}
+@media(max-width:768px){
+  .solution-grid{grid-template-columns:1fr}
+}
+.solution-chart{
+  background:#141414;
+  border:1px solid #222;
+  border-radius:8px;
+  padding:36px 28px;
+}
+.chart-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:16px 0;
+  border-bottom:1px solid #1e1e1e;
+}
+.chart-row:last-child{border-bottom:none}
+.chart-label{font-size:.9rem;color:#aaa}
+.chart-value{font-weight:900;font-size:1rem}
+.chart-value.old{color:#D7003A;text-decoration:line-through;opacity:.6}
+.chart-value.new{color:#00c853}
+.solution-text h3{
+  font-size:1.3rem;
+  font-weight:900;
+  margin-bottom:16px;
+}
+.solution-text p{
+  color:#aaa;
+  font-size:.95rem;
+  margin-bottom:16px;
+  line-height:1.8;
+}
+.solution-text ul{margin-top:16px}
+.solution-text li{
+  padding:6px 0;
+  padding-left:20px;
+  position:relative;
+  color:#ccc;
+  font-size:.95rem;
+}
+.solution-text li::before{
+  content:'';
+  position:absolute;
+  left:0;top:14px;
+  width:8px;height:8px;
+  background:#D7003A;
+  border-radius:50%;
+}
+
+/* ============================================
+   OFFER (PLANS)
+   ============================================ */
+.plans{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+  gap:24px;
+}
+.plan-card{
+  background:#141414;
+  border:1px solid #222;
+  border-radius:8px;
+  padding:40px 28px;
+  position:relative;
+  transition:transform .3s,border-color .3s,box-shadow .3s;
+  display:flex;
+  flex-direction:column;
+}
+.plan-card:hover{
+  transform:translateY(-6px);
+  border-color:#444;
+}
+.plan-card.recommended{
+  border-color:#D7003A;
+  box-shadow:0 0 40px rgba(215,0,58,.15);
+}
+.plan-card.recommended:hover{
+  box-shadow:0 0 60px rgba(215,0,58,.25);
+}
+.plan-badge{
+  position:absolute;
+  top:-14px;left:50%;
+  transform:translateX(-50%);
+  background:#D7003A;
+  color:#fff;
+  font-size:.75rem;
+  font-weight:700;
+  padding:4px 20px;
+  border-radius:20px;
+  letter-spacing:.1em;
+  white-space:nowrap;
+}
+.plan-name{
+  font-size:1.3rem;
+  font-weight:900;
+  margin-bottom:4px;
+}
+.plan-name small{font-size:.7em;font-weight:400;color:#888}
+.plan-price{
+  font-size:2rem;
+  font-weight:900;
+  margin:12px 0 4px;
+}
+.plan-price .yen{font-size:.5em}
+.plan-price .tax{font-size:.45em;color:#888;font-weight:400}
+.plan-running{
+  font-size:.85rem;
+  color:#00c853;
+  font-weight:700;
+  margin-bottom:20px;
+}
+.plan-divider{
+  width:100%;
+  height:1px;
+  background:#222;
+  margin:8px 0 20px;
+}
+.plan-for{
+  font-size:.85rem;
+  color:#D7003A;
+  font-weight:700;
+  margin-bottom:8px;
+}
+.plan-desc{
+  font-size:.9rem;
+  color:#ccc;
+  margin-bottom:16px;
+  line-height:1.7;
+  flex:1;
+}
+.plan-features{margin-bottom:24px}
+.plan-features li{
+  padding:5px 0;
+  padding-left:20px;
+  position:relative;
+  font-size:.88rem;
+  color:#bbb;
+}
+.plan-features li::before{
+  content:'✓';
+  position:absolute;
+  left:0;
+  color:#00c853;
+  font-weight:700;
+}
+.plan-result{
+  background:rgba(215,0,58,.08);
+  border-left:3px solid #D7003A;
+  padding:12px 16px;
+  margin-bottom:24px;
+  font-size:.85rem;
+  color:#eee;
+  line-height:1.6;
+}
+.plan-cta{margin-top:auto}
+.plan-cta .btn{width:100%;display:block;text-align:center}
+
+/* ============================================
+   GUARANTEE
+   ============================================ */
+.guarantee{background:#0a0a0a}
+.guarantee-box{
+  max-width:700px;
+  margin:0 auto;
+  text-align:center;
+  padding:60px 32px;
+  border:2px solid #D7003A;
+  border-radius:12px;
+  background:linear-gradient(135deg,rgba(215,0,58,.05),transparent);
+  position:relative;
+}
+.guarantee-stamp{
+  display:inline-block;
+  border:4px solid #D7003A;
+  border-radius:50%;
+  width:120px;height:120px;
+  line-height:120px;
+  text-align:center;
+  font-weight:900;
+  font-size:1.1rem;
+  color:#D7003A;
+  margin-bottom:24px;
+  position:relative;
+  transform:rotate(-8deg);
+}
+.guarantee-stamp::after{
+  content:'';
+  position:absolute;
+  inset:6px;
+  border:2px solid #D7003A;
+  border-radius:50%;
+}
+.guarantee-box h2{
+  font-size:clamp(1.4rem,3.5vw,2rem);
+  font-weight:900;
+  margin-bottom:16px;
+}
+.guarantee-box p{
+  color:#aaa;
+  font-size:.95rem;
+  line-height:1.8;
+  max-width:520px;
+  margin:0 auto;
+}
+.guarantee-box .note{
+  margin-top:20px;
+  font-size:.8rem;
+  color:#666;
+}
+
+/* ============================================
+   PROCESS
+   ============================================ */
+.process-timeline{
+  position:relative;
+  max-width:700px;
+  margin:0 auto;
+}
+.process-line{
+  position:absolute;
+  left:24px;
+  top:0;
+  bottom:0;
+  width:2px;
+  background:#222;
+}
+.process-line-fill{
+  width:100%;
+  height:0%;
+  background:linear-gradient(to bottom,#D7003A,#ff4081);
+  transition:height 1.5s ease;
+}
+.process-step{
+  position:relative;
+  padding-left:64px;
+  padding-bottom:48px;
+}
+.process-step:last-child{padding-bottom:0}
+.step-dot{
+  position:absolute;
+  left:16px;top:4px;
+  width:18px;height:18px;
+  background:#222;
+  border:2px solid #444;
+  border-radius:50%;
+  z-index:1;
+  transition:background .4s,border-color .4s;
+}
+.process-step.active .step-dot{
+  background:#D7003A;
+  border-color:#D7003A;
+  box-shadow:0 0 12px rgba(215,0,58,.6);
+}
+.step-num{
+  font-size:.7rem;
+  letter-spacing:.2em;
+  color:#D7003A;
+  font-weight:700;
+  margin-bottom:4px;
+}
+.process-step h3{
+  font-size:1.1rem;
+  font-weight:900;
+  margin-bottom:6px;
+}
+.process-step p{
+  font-size:.9rem;
+  color:#999;
+  line-height:1.7;
+}
+
+/* ============================================
+   AFTER SUPPORT
+   ============================================ */
+.support-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:24px;
+}
+@media(max-width:768px){
+  .support-grid{grid-template-columns:1fr}
+}
+.support-card{
+  background:#141414;
+  border:1px solid #222;
+  border-radius:8px;
+  padding:36px 28px;
+}
+.support-card h3{
+  font-size:1.15rem;
+  font-weight:900;
+  margin-bottom:12px;
+}
+.support-card p{
+  font-size:.9rem;
+  color:#aaa;
+  line-height:1.7;
+  margin-bottom:12px;
+}
+.support-price{
+  font-size:1.5rem;
+  font-weight:900;
+  color:#D7003A;
+}
+.support-price small{font-size:.5em;color:#888}
+.support-card .free-tag{
+  display:inline-block;
+  background:rgba(0,200,83,.15);
+  color:#00c853;
+  font-size:.8rem;
+  font-weight:700;
+  padding:4px 14px;
+  border-radius:4px;
+  margin-bottom:12px;
+}
+.support-compare{
+  margin-top:16px;
+  background:rgba(215,0,58,.06);
+  border-radius:6px;
+  padding:16px;
+}
+.support-compare-row{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:6px 0;
+  font-size:.88rem;
+}
+.support-compare-row .old{
+  text-decoration:line-through;
+  color:#666;
+}
+.support-compare-row .new{
+  color:#00c853;
+  font-weight:700;
+}
+
+/* ============================================
+   FAQ
+   ============================================ */
+.faq-list{max-width:760px;margin:0 auto}
+.faq-item{
+  border-bottom:1px solid #1e1e1e;
+}
+.faq-question{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:20px 0;
+  cursor:pointer;
+  font-weight:700;
+  font-size:1rem;
+  user-select:none;
+  transition:color .3s;
+}
+.faq-question:hover{color:#D7003A}
+.faq-icon{
+  width:24px;height:24px;
+  position:relative;
+  flex-shrink:0;
+  margin-left:16px;
+}
+.faq-icon::before,.faq-icon::after{
+  content:'';
+  position:absolute;
+  background:#fff;
+  transition:transform .3s;
+}
+.faq-icon::before{
+  width:16px;height:2px;
+  top:11px;left:4px;
+}
+.faq-icon::after{
+  width:2px;height:16px;
+  top:4px;left:11px;
+}
+.faq-item.open .faq-icon::after{
+  transform:rotate(90deg);
+}
+.faq-answer{
+  max-height:0;
+  overflow:hidden;
+  transition:max-height .4s ease,padding .4s ease;
+}
+.faq-item.open .faq-answer{
+  max-height:300px;
+}
+.faq-answer-inner{
+  padding:0 0 20px;
+  font-size:.92rem;
+  color:#aaa;
+  line-height:1.8;
+}
+
+/* ============================================
+   FINAL CTA
+   ============================================ */
+.final-cta{
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+}
+.final-cta-bg{
+  position:absolute;
+  inset:0;
+  background:radial-gradient(ellipse at center,rgba(215,0,58,.12) 0%,transparent 70%);
+}
+.final-cta .container{position:relative;z-index:1}
+.final-cta h2{
+  font-size:clamp(1.6rem,4vw,2.8rem);
+  font-weight:900;
+  margin-bottom:16px;
+  line-height:1.3;
+}
+.final-cta .lead{
+  font-size:1.05rem;
+  color:#aaa;
+  margin-bottom:12px;
+  line-height:1.8;
+}
+.final-uses{
+  display:flex;
+  gap:16px;
+  justify-content:center;
+  flex-wrap:wrap;
+  margin:28px 0 40px;
+}
+.final-use-tag{
+  background:rgba(215,0,58,.1);
+  border:1px solid rgba(215,0,58,.3);
+  color:#fff;
+  padding:8px 20px;
+  border-radius:40px;
+  font-size:.85rem;
+  font-weight:700;
+}
+.final-buttons{
+  display:flex;gap:16px;justify-content:center;flex-wrap:wrap;
+  margin-bottom:16px;
+}
+.final-sub{
+  font-size:.8rem;
+  color:#555;
+  margin-top:16px;
+}
+
+/* ============================================
+   FOOTER
+   ============================================ */
+.footer{
+  padding:48px 0 32px;
+  border-top:1px solid #1a1a1a;
+  text-align:center;
+}
+.footer-logo{
+  font-size:1.1rem;
+  font-weight:900;
+  margin-bottom:8px;
+  letter-spacing:.05em;
+}
+.footer-logo span{color:#D7003A}
+.footer-info{
+  font-size:.8rem;
+  color:#555;
+  line-height:1.8;
+  margin-bottom:16px;
+}
+.footer-notes{
+  font-size:.72rem;
+  color:#444;
+  line-height:1.7;
+  max-width:600px;
+  margin:0 auto;
+}
+
+/* ============================================
+   BEFORE-AFTER SWITCH
+   ============================================ */
+.ba-switch-wrap{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:16px;
+  margin-top:32px;
+}
+.ba-label{font-size:.85rem;color:#aaa}
+.ba-label.active-label{color:#fff;font-weight:700}
+.ba-toggle{
+  position:relative;
+  width:52px;height:28px;
+  background:#333;
+  border-radius:14px;
+  cursor:pointer;
+  transition:background .3s;
+}
+.ba-toggle.on{background:#D7003A}
+.ba-toggle-dot{
+  position:absolute;
+  top:3px;left:3px;
+  width:22px;height:22px;
+  background:#fff;
+  border-radius:50%;
+  transition:transform .3s;
+}
+.ba-toggle.on .ba-toggle-dot{
+  transform:translateX(24px);
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+@media(max-width:600px){
+  .section{padding:72px 0}
+  .container{padding:0 16px}
+  .plans{grid-template-columns:1fr}
+  .pain-cards{grid-template-columns:1fr}
+  .hero-title{font-size:1.6rem}
+  .hero-sub{font-size:.9rem}
+  .cost-compare{padding:28px 20px}
+  .guarantee-box{padding:40px 20px}
+  .process-step{padding-left:52px}
+  .sticky-cta-logo{font-size:.85rem}
+}
+</style>
+</head>
+<body>
+
+<!-- ============================================
+     STICKY MINI CTA
+     ============================================ -->
+<div class="sticky-cta" id="stickyCta">
+  <div class="sticky-cta-logo"><span>REGAIN</span> Homepage</div>
+  <a href="{無料相談URL}" class="btn btn-sm">無料で相談する</a>
+</div>
+
+<!-- ============================================
+     HERO
+     ============================================ -->
+<section class="hero" id="hero">
+  <div class="hero-bg">
+    <canvas id="heroCanvas"></canvas>
+  </div>
+  <div class="hero-glow"></div>
+  <div class="hero-content">
+    <div class="hero-eyecatch">For Sports &amp; Wellness Business</div>
+    <h1 class="hero-title">
+      <span class="line">毎月1万円払って、</span>
+      <span class="line">その<span class="accent">ダサいHP</span>で満足ですか。</span>
+    </h1>
+    <p class="hero-sub">
+      制作会社への月額管理費、ゼロ。<br>
+      AI×自走で、あなたのHPを最速・最安で手に入れる。<br>
+      <strong>REGAIN Homepage</strong> ── もう、制作会社に依存しない。
+    </p>
+    <div class="hero-buttons">
+      <a href="{無料相談URL}" class="btn">無料相談してみる</a>
+      <a href="{デモURL}" class="btn btn-outline">デモを見る</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span>SCROLL</span>
+    <div class="hero-scroll-line"></div>
+  </div>
+</section>
+
+<!-- ============================================
+     PAIN
+     ============================================ -->
+<section class="pain section" id="pain">
+  <div class="container">
+    <p class="section-label reveal">Problem</p>
+    <h2 class="section-title reveal">高い。ダサい。直せない。</h2>
+    <p class="section-sub reveal">制作会社に任せたHP。毎月の管理費を払い続けているのに、テンプレートのままで古臭い。修正を頼めば数日〜数週間待ち。保護者や顧客から「見づらい」と言われる日々──心当たりはありませんか。</p>
+
+    <div class="pain-cards">
+      <div class="pain-card reveal">
+        <span class="pain-icon">💸</span>
+        <h3>高い</h3>
+        <p>月額1万円以上の管理費。中身はほぼテンプレート更新。コストと品質が見合わない構造です。</p>
+      </div>
+      <div class="pain-card reveal">
+        <span class="pain-icon">😩</span>
+        <h3>ダサい</h3>
+        <p>テンプレに押し込まれたデザイン。他と似たり寄ったりで、チームやジムの"らしさ"がどこにもない。</p>
+      </div>
+      <div class="pain-card reveal">
+        <span class="pain-icon">🔒</span>
+        <h3>直せない</h3>
+        <p>管理画面はブラックボックス。ちょっとした修正も制作会社に依頼→数日待ちの繰り返し。</p>
+      </div>
+    </div>
+
+    <div class="cost-compare reveal">
+      <h3>その管理費、年間に換算すると──</h3>
+      <div class="cost-number">
+        <span class="yen">¥</span><span id="countUp" data-target="120000">0</span>
+      </div>
+      <p class="cost-label">月額1万円 × 12ヶ月 = <strong>年間12万円</strong>の固定コスト</p>
+      <div class="cost-after">
+        REGAIN なら月額管理費 → <span class="zero">¥0</span>
+      </div>
+
+      <!-- Before/After Switch -->
+      <div class="ba-switch-wrap">
+        <span class="ba-label" id="baLabelBefore">従来の制作会社</span>
+        <div class="ba-toggle" id="baToggle" role="button" tabindex="0" aria-label="費用比較を切り替え">
+          <div class="ba-toggle-dot"></div>
+        </div>
+        <span class="ba-label" id="baLabelAfter">REGAIN</span>
+      </div>
+      <p id="baSummary" style="margin-top:12px;font-size:.88rem;color:#888;min-height:1.7em;transition:opacity .3s">
+        ※ 月額管理費10,000円/月の場合。3年で<strong style="color:#D7003A">36万円</strong>の差が出ます。
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     SOLUTION
+     ============================================ -->
+<section class="section" id="solution">
+  <div class="container">
+    <p class="section-label reveal">Solution</p>
+    <h2 class="section-title reveal">魚を買うな、<span class="accent">釣り方</span>を覚えろ。</h2>
+    <p class="section-sub reveal">REGAIN Homepage は「制作して終わり」のサービスではありません。AI を活用し、あなた自身がHPを作り・更新できる状態にする──それが私たちの提供する"本当の価値"です。</p>
+
+    <div class="solution-grid">
+      <div class="solution-chart reveal-left">
+        <h3 style="font-size:1rem;font-weight:700;margin-bottom:16px;color:#aaa">コスト比較（年間）</h3>
+        <div class="chart-row">
+          <span class="chart-label">初期制作費</span>
+          <span class="chart-value old">30〜100万円</span>
+          <span class="chart-value new">6.6〜22万円</span>
+        </div>
+        <div class="chart-row">
+          <span class="chart-label">月額管理費</span>
+          <span class="chart-value old">1〜3万円/月</span>
+          <span class="chart-value new">0円</span>
+        </div>
+        <div class="chart-row">
+          <span class="chart-label">修正対応</span>
+          <span class="chart-value old">都度見積もり</span>
+          <span class="chart-value new">自分で即反映</span>
+        </div>
+        <div class="chart-row">
+          <span class="chart-label">更新スピード</span>
+          <span class="chart-value old">数日〜数週間</span>
+          <span class="chart-value new">最短数分</span>
+        </div>
+        <div class="chart-row">
+          <span class="chart-label">3年総コスト</span>
+          <span class="chart-value old">66〜208万円</span>
+          <span class="chart-value new">6.6〜22万円</span>
+        </div>
+      </div>
+      <div class="solution-text reveal-right">
+        <h3>制作会社への依存を、終わらせる。</h3>
+        <p>REGAIN Homepage は、AI を活用したHP自走支援サービスです。コーチングまたは制作代行を通じてあなたのHPを完成させ、以後は自分で更新・改善できる力を身につけていただきます。</p>
+        <ul>
+          <li>制作会社への月額管理費ゼロの構造</li>
+          <li>AI活用で専門知識がなくても更新可能</li>
+          <li>コーチが伴走するから挫折しない</li>
+          <li>納品後もサポート体制あり</li>
+        </ul>
+        <p style="margin-top:12px;font-size:.82rem;color:#666">※ HP運用に必要なドメイン・サーバー費（月額数百円〜程度）は別途実費がかかります。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     OFFER (3 PLANS)
+     ============================================ -->
+<section class="section" id="plans">
+  <div class="container">
+    <p class="section-label reveal">Plans</p>
+    <h2 class="section-title reveal">あなたに合った<span class="accent">1つ</span>を選ぶだけ。</h2>
+    <p class="section-sub reveal">3つのプランすべてに共通するのは、「制作会社への月額管理費ゼロ」と「AI活用で自走できるようになる」こと。あなたの状況に合わせてお選びください。</p>
+
+    <div class="plans">
+      <!-- LITE -->
+      <div class="plan-card reveal">
+        <p class="plan-name">REGAIN HP <strong>Lite</strong></p>
+        <p class="plan-price">¥66,000 <span class="tax">(税込)</span></p>
+        <p class="plan-running">月額管理費 ¥0</p>
+        <div class="plan-divider"></div>
+        <p class="plan-for">▸ こんな方におすすめ</p>
+        <p class="plan-desc">自分でデザイン案を考えられる方、コストを最小限に抑えたい方。コーチがAIを活用したHP作成・修正方法を短期間で教え込みます。</p>
+        <ul class="plan-features">
+          <li>AIを使ったHP作成方法をコーチング</li>
+          <li>デザイン案はお客様自身で作成</li>
+          <li>制作～公開までの短期集中サポート</li>
+          <li>公開後は自分で更新・修正が可能</li>
+        </ul>
+        <div class="plan-result">
+          <strong>得られる結果：</strong>自分の力でHPを作成・運用できるスキルが身につき、制作会社への依存から完全に解放されます。
+        </div>
+        <div class="plan-cta">
+          <a href="{無料相談URL}" class="btn btn-outline">このプランで相談する</a>
+        </div>
+      </div>
+
+      <!-- PRO (RECOMMENDED) -->
+      <div class="plan-card recommended reveal">
+        <span class="plan-badge">★ おすすめ</span>
+        <p class="plan-name">REGAIN HP <strong>Pro</strong></p>
+        <p class="plan-price">¥110,000 <span class="tax">(税込)</span></p>
+        <p class="plan-running">月額管理費 ¥0</p>
+        <div class="plan-divider"></div>
+        <p class="plan-for">▸ こんな方におすすめ</p>
+        <p class="plan-desc">デザインの品質も妥協したくない方。コーチと一緒に構成・デザインを詰め、AI活用で"最高のデザイン"のHPを自分で作れる状態にします。</p>
+        <ul class="plan-features">
+          <li>コーチとの構成・デザイン壁打ち</li>
+          <li>AI×プロの知見で品質をブースト</li>
+          <li>ワイヤーフレームからしっかり設計</li>
+          <li>公開後は自分で更新・修正が可能</li>
+        </ul>
+        <div class="plan-result">
+          <strong>得られる結果：</strong>プロ品質のデザインを自分で作れる力が身につきます。AI×コーチの壁打ちで、見た目も中身も妥協しないHPが完成します。
+        </div>
+        <p style="font-size:.82rem;color:#aaa;margin-bottom:16px;line-height:1.6">
+          <strong style="color:#D7003A">おすすめの理由：</strong>Liteの自走力 × Businessのプロ品質のいいとこ取り。コーチと二人三脚で"デザイン力"も身につくため、公開後の更新も高品質を維持できます。
+        </p>
+        <div class="plan-cta">
+          <a href="{無料相談URL}" class="btn">このプランで相談する</a>
+        </div>
+      </div>
+
+      <!-- BUSINESS -->
+      <div class="plan-card reveal">
+        <p class="plan-name">REGAIN HP <strong>Business</strong></p>
+        <p class="plan-price">¥220,000 <span class="tax">(税込)</span></p>
+        <p class="plan-running">月額管理費 ¥0</p>
+        <div class="plan-divider"></div>
+        <p class="plan-for">▸ こんな方におすすめ</p>
+        <p class="plan-desc">制作に時間を割けない方、最初からプロ品質で公開したい方。弊社が要望通りに制作代行し、納品後はAIでの更新方法を教え込みます。</p>
+        <ul class="plan-features">
+          <li>弊社がヒアリング〜制作を完全代行</li>
+          <li>プロクオリティのHP納品</li>
+          <li>納品後、AIでの更新方法をレクチャー</li>
+          <li>自分で更新できる状態でお渡し</li>
+        </ul>
+        <div class="plan-result">
+          <strong>得られる結果：</strong>最速でプロ品質のHPが手に入り、その後は自分で更新・運用できる体制が整います。
+        </div>
+        <div class="plan-cta">
+          <a href="{無料相談URL}" class="btn btn-outline">このプランで相談する</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     GUARANTEE
+     ============================================ -->
+<section class="guarantee section" id="guarantee">
+  <div class="container">
+    <div class="guarantee-box reveal">
+      <div class="guarantee-stamp">全額<br>返金</div>
+      <h2>作れなかったら、<span class="accent">全額返金</span>。</h2>
+      <p>REGAIN Homepage には完全保証がついています。万が一、HPが「公開URLで閲覧できる状態」に達しなかった場合、お支払いいただいた費用を全額返金いたします。私たちはそれだけの自信を持ってサービスを提供しています。</p>
+      <p class="note">※「HPが作成できた」の定義：公開URLで第三者が閲覧できる状態になったこと。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     PROCESS
+     ============================================ -->
+<section class="section" id="process">
+  <div class="container">
+    <p class="section-label reveal">Process</p>
+    <h2 class="section-title reveal">公開まで、たった<span class="accent">5</span>ステップ。</h2>
+    <p class="section-sub reveal">複雑なことはありません。無料相談から始まり、最短でHPが公開できる流れをご用意しています。</p>
+
+    <div class="process-timeline" id="processTimeline">
+      <div class="process-line"><div class="process-line-fill" id="processLineFill"></div></div>
+
+      <div class="process-step reveal">
+        <div class="step-dot"></div>
+        <p class="step-num">STEP 01</p>
+        <h3>無料相談</h3>
+        <p>現在のHP状況やお悩みをヒアリング。最適なプランをご提案します。無理な勧誘は一切ありません。</p>
+      </div>
+      <div class="process-step reveal">
+        <div class="step-dot"></div>
+        <p class="step-num">STEP 02</p>
+        <h3>ヒアリング＆設計</h3>
+        <p>ご契約後、ターゲット・目的・デザインの方向性を詳しくヒアリング。HPの構成を一緒に設計します。</p>
+      </div>
+      <div class="process-step reveal">
+        <div class="step-dot"></div>
+        <p class="step-num">STEP 03</p>
+        <h3>制作 / コーチング</h3>
+        <p>プランに応じてAIを活用した制作コーチング、またはプロによる制作代行を実施します。</p>
+      </div>
+      <div class="process-step reveal">
+        <div class="step-dot"></div>
+        <p class="step-num">STEP 04</p>
+        <h3>公開</h3>
+        <p>完成したHPを公開。ドメイン設定やサーバー周りも丁寧にサポートします。</p>
+      </div>
+      <div class="process-step reveal">
+        <div class="step-dot"></div>
+        <p class="step-num">STEP 05</p>
+        <h3>1週間の伴走サポート</h3>
+        <p>公開後1週間は無料のオンラインセッション1回＋チャット相談無制限。確実に自走できる状態に仕上げます。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     AFTER SUPPORT
+     ============================================ -->
+<section class="section" id="support" style="background:#0a0a0a">
+  <div class="container">
+    <p class="section-label reveal">After Support</p>
+    <h2 class="section-title reveal">作って終わり、<span class="accent">にしない</span>。</h2>
+    <p class="section-sub reveal">HPは公開してからが本番です。困ったときに戻れる場所がある──それがREGAINの安心です。</p>
+
+    <div class="support-grid">
+      <div class="support-card reveal-left">
+        <span class="free-tag">全プラン共通・無料</span>
+        <h3>納品後1週間サポート</h3>
+        <p>HPの公開後、1週間以内であれば以下のサポートを無料でご利用いただけます。</p>
+        <ul style="margin-bottom:8px">
+          <li style="padding:4px 0;padding-left:20px;position:relative;font-size:.88rem;color:#bbb"><span style="position:absolute;left:0;color:#00c853;font-weight:700">✓</span>オンラインセッション 1回</li>
+          <li style="padding:4px 0;padding-left:20px;position:relative;font-size:.88rem;color:#bbb"><span style="position:absolute;left:0;color:#00c853;font-weight:700">✓</span>チャット相談 無制限</li>
+        </ul>
+        <p style="font-size:.82rem;color:#666">公開直後の不安を、確実に解消します。</p>
+      </div>
+
+      <div class="support-card reveal-right">
+        <h3>REGAIN Care <small style="font-size:.6em;color:#888">（月額サポート保険）</small></h3>
+        <p>1週間の無料サポート終了後も、困ったときにいつでも頼れるプランです。</p>
+        <div class="support-price">¥1,100<small>/月（税込）</small></div>
+        <div class="support-compare">
+          <p style="font-size:.82rem;color:#aaa;margin-bottom:8px">追加セッション料金の比較：</p>
+          <div class="support-compare-row">
+            <span>通常価格</span>
+            <span class="old">¥30,000 / 回</span>
+          </div>
+          <div class="support-compare-row">
+            <span>Care加入者</span>
+            <span class="new">¥15,000 / 回（50%OFF）</span>
+          </div>
+        </div>
+        <ul style="margin-top:12px">
+          <li style="padding:4px 0;padding-left:20px;position:relative;font-size:.88rem;color:#bbb"><span style="position:absolute;left:0;color:#00c853;font-weight:700">✓</span>困ったときのチャット対応</li>
+          <li style="padding:4px 0;padding-left:20px;position:relative;font-size:.88rem;color:#bbb"><span style="position:absolute;left:0;color:#00c853;font-weight:700">✓</span>追加セッション購入が可能（半額）</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     FAQ
+     ============================================ -->
+<section class="section" id="faq">
+  <div class="container">
+    <p class="section-label reveal">FAQ</p>
+    <h2 class="section-title reveal">よくある質問</h2>
+
+    <div class="faq-list">
+      <div class="faq-item reveal">
+        <div class="faq-question" role="button" tabindex="0">
+          <span>コードが書けなくても大丈夫ですか？</span>
+          <span class="faq-icon"></span>
+        </div>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">はい、まったく問題ありません。REGAIN Homepage ではAIを活用してHPを作成・更新するため、コーディングの知識は不要です。コーチが一から丁寧にお教えしますので、PC操作ができる方であればどなたでもご利用いただけます。</div>
+        </div>
+      </div>
+
+      <div class="faq-item reveal">
+        <div class="faq-question" role="button" tabindex="0">
+          <span>AIは何を使いますか？</span>
+          <span class="faq-icon"></span>
+        </div>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">最新のAIツールを組み合わせて活用します。具体的なツールはヒアリング時にご案内いたしますが、特別なソフトの購入は不要です。無料または低コストのツールで完結する構成をご提案いたします。</div>
+        </div>
+      </div>
+
+      <div class="faq-item reveal">
+        <div class="faq-question" role="button" tabindex="0">
+          <span>ドメインやサーバーはどうなりますか？</span>
+          <span class="faq-icon"></span>
+        </div>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">ドメイン（年間数百円〜数千円）やサーバー（月額数百円〜）はお客様名義で取得していただきます。取得方法はすべてサポートいたします。制作会社への月額管理費とは異なり、インフラの実費のみで運用できます。</div>
+        </div>
+      </div>
+
+      <div class="faq-item reveal">
+        <div class="faq-question" role="button" tabindex="0">
+          <span>どれくらいで公開できますか？</span>
+          <span class="faq-icon"></span>
+        </div>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">プランやページ数にもよりますが、Lite・Proプランで2〜4週間、Businessプランで3〜6週間が目安です。お客様の取り組みペースに合わせて柔軟に進めますのでご安心ください。</div>
+        </div>
+      </div>
+
+      <div class="faq-item reveal">
+        <div class="faq-question" role="button" tabindex="0">
+          <span>今あるHPから移行できますか？</span>
+          <span class="faq-icon"></span>
+        </div>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">はい、可能です。既存HPのコンテンツ（テキスト・画像など）を新しいHPに移行するサポートも行います。ドメインの移管についても対応いたしますので、無料相談でお気軽にご相談ください。</div>
+        </div>
+      </div>
+
+      <div class="faq-item reveal">
+        <div class="faq-question" role="button" tabindex="0">
+          <span>返金の条件を教えてください</span>
+          <span class="faq-icon"></span>
+        </div>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">HPが「公開URLで第三者が閲覧できる状態」に達しなかった場合、お支払いいただいた全額を返金いたします。作成を完了できなかったリスクは私たちが負います。安心してお申し込みください。</div>
+        </div>
+      </div>
+
+      <div class="faq-item reveal">
+        <div class="faq-question" role="button" tabindex="0">
+          <span>途中で解約はできますか？</span>
+          <span class="faq-icon"></span>
+        </div>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">REGAIN Care（月額1,100円）はいつでも解約可能です。初期の制作・コーチング費用については、進行状況に応じてご相談を承ります。詳しくは無料相談時にご案内いたします。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     FINAL CTA
+     ============================================ -->
+<section class="final-cta section" id="cta">
+  <div class="final-cta-bg"></div>
+  <div class="container">
+    <p class="section-label reveal">Take Action</p>
+    <h2 class="reveal">浮いた<span class="accent">12万円</span>で、<br>何をしますか。</h2>
+    <p class="lead reveal">制作会社への月額管理費がゼロになれば、年間12万円が浮きます。<br>その予算で、あなたは何をしますか？</p>
+    <div class="final-uses reveal">
+      <span class="final-use-tag">遠征費に</span>
+      <span class="final-use-tag">設備投資に</span>
+      <span class="final-use-tag">広告宣伝に</span>
+      <span class="final-use-tag">スタッフ教育に</span>
+      <span class="final-use-tag">新メニュー開発に</span>
+    </div>
+    <p class="lead reveal" style="font-size:.95rem">無理な勧誘は一切ありません。まずは30分、お話しませんか。</p>
+    <div class="final-buttons reveal">
+      <a href="{無料相談URL}" class="btn" style="padding:18px 48px;font-size:1.1rem">無料相談を予約する</a>
+    </div>
+    <div class="final-buttons reveal">
+      <a href="{LINE相談URL}" class="btn btn-outline btn-sm">LINEで気軽に相談する</a>
+    </div>
+    <p class="final-sub reveal">※ 相談は無料です。所要時間は約30分。オンラインで完結します。</p>
+  </div>
+</section>
+
+<!-- ============================================
+     FOOTER
+     ============================================ -->
+<footer class="footer">
+  <div class="container">
+    <p class="footer-logo"><span>REGAIN</span> Homepage</p>
+    <p class="footer-info">
+      {会社名}<br>
+      {住所}<br>
+      {メールアドレス}
+    </p>
+    <p class="footer-notes">
+      ※ 表示価格はすべて税込です。<br>
+      ※ HP運用に必要なドメイン費（年間数百円〜）・サーバー費（月額数百円〜）は別途実費がかかります。<br>
+      ※ 成果には個人差があります。HPの完成度やデザイン品質は、お客様の取り組み内容によって異なります。<br>
+      &copy; {年度} {会社名} All Rights Reserved.
+    </p>
+  </div>
+</footer>
+
+<!-- ============================================
+     JAVASCRIPT
+     ============================================ -->
+<script>
+(function(){
+  'use strict';
+
+  /* ──────────────────────────
+     Hero Canvas (Grid Animation)
+     ────────────────────────── */
+  const canvas = document.getElementById('heroCanvas');
+  if(canvas){
+    const ctx = canvas.getContext('2d');
+    let w, h, cols, rows;
+    const cellSize = 60;
+
+    function resize(){
+      w = canvas.width = canvas.parentElement.offsetWidth;
+      h = canvas.height = canvas.parentElement.offsetHeight;
+      cols = Math.ceil(w / cellSize) + 1;
+      rows = Math.ceil(h / cellSize) + 1;
+    }
+    resize();
+    window.addEventListener('resize', resize);
+
+    let time = 0;
+    function drawGrid(){
+      ctx.clearRect(0, 0, w, h);
+      for(let i = 0; i <= cols; i++){
+        for(let j = 0; j <= rows; j++){
+          const x = i * cellSize;
+          const y = j * cellSize;
+          const dist = Math.sqrt(Math.pow(x - w/2, 2) + Math.pow(y - h/2, 2));
+          const alpha = Math.max(0, 0.08 - dist / (w * 1.2)) + Math.sin(time * 0.02 + dist * 0.005) * 0.03;
+          if(alpha > 0){
+            ctx.fillStyle = `rgba(215, 0, 58, ${alpha})`;
+            ctx.fillRect(x - 1, y - 1, 2, 2);
+          }
+        }
+      }
+      // Horizontal lines
+      for(let j = 0; j <= rows; j++){
+        const y = j * cellSize;
+        const alpha = 0.03 + Math.sin(time * 0.015 + j * 0.5) * 0.02;
+        ctx.strokeStyle = `rgba(255,255,255,${Math.max(0, alpha)})`;
+        ctx.lineWidth = 0.5;
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(w, y);
+        ctx.stroke();
+      }
+      // Vertical lines
+      for(let i = 0; i <= cols; i++){
+        const x = i * cellSize;
+        const alpha = 0.03 + Math.sin(time * 0.015 + i * 0.5) * 0.02;
+        ctx.strokeStyle = `rgba(255,255,255,${Math.max(0, alpha)})`;
+        ctx.lineWidth = 0.5;
+        ctx.beginPath();
+        ctx.moveTo(x, 0);
+        ctx.lineTo(x, h);
+        ctx.stroke();
+      }
+      time++;
+      requestAnimationFrame(drawGrid);
+    }
+    drawGrid();
+  }
+
+  /* ──────────────────────────
+     Scroll Reveal
+     ────────────────────────── */
+  const revealEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+  const revealObserver = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if(entry.isIntersecting){
+        entry.target.classList.add('visible');
+      }
+    });
+  }, {threshold: 0.12, rootMargin: '0px 0px -40px 0px'});
+
+  revealEls.forEach(function(el){ revealObserver.observe(el) });
+
+  /* ──────────────────────────
+     Sticky CTA
+     ────────────────────────── */
+  const stickyCta = document.getElementById('stickyCta');
+  const heroSection = document.getElementById('hero');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > heroSection.offsetHeight - 100){
+      stickyCta.classList.add('show');
+    } else {
+      stickyCta.classList.remove('show');
+    }
+  });
+
+  /* ──────────────────────────
+     Count Up
+     ────────────────────────── */
+  const countEl = document.getElementById('countUp');
+  let countDone = false;
+  const countObserver = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if(entry.isIntersecting && !countDone){
+        countDone = true;
+        animateCount(countEl, 0, parseInt(countEl.dataset.target), 2000);
+      }
+    });
+  }, {threshold: 0.5});
+  if(countEl) countObserver.observe(countEl);
+
+  function animateCount(el, start, end, duration){
+    const startTime = performance.now();
+    function update(now){
+      const elapsed = now - startTime;
+      const progress = Math.min(elapsed / duration, 1);
+      // easeOutExpo
+      const eased = progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress);
+      const current = Math.floor(start + (end - start) * eased);
+      el.textContent = current.toLocaleString();
+      if(progress < 1) requestAnimationFrame(update);
+    }
+    requestAnimationFrame(update);
+  }
+
+  /* ──────────────────────────
+     Before/After Toggle
+     ────────────────────────── */
+  const baToggle = document.getElementById('baToggle');
+  const baSummary = document.getElementById('baSummary');
+  const baLabelBefore = document.getElementById('baLabelBefore');
+  const baLabelAfter = document.getElementById('baLabelAfter');
+  let baState = false;
+
+  if(baToggle){
+    baToggle.addEventListener('click', function(){
+      baState = !baState;
+      baToggle.classList.toggle('on', baState);
+      baLabelBefore.classList.toggle('active-label', !baState);
+      baLabelAfter.classList.toggle('active-label', baState);
+
+      baSummary.style.opacity = '0';
+      setTimeout(function(){
+        if(baState){
+          baSummary.innerHTML = 'REGAIN なら月額管理費は<strong style="color:#00c853">0円</strong>。初期費用のみで、自分で更新し続けられます。';
+        } else {
+          baSummary.innerHTML = '※ 月額管理費10,000円/月の場合。3年で<strong style="color:#D7003A">36万円</strong>の差が出ます。';
+        }
+        baSummary.style.opacity = '1';
+      }, 300);
+    });
+
+    baToggle.addEventListener('keydown', function(e){
+      if(e.key === 'Enter' || e.key === ' '){
+        e.preventDefault();
+        baToggle.click();
+      }
+    });
+  }
+
+  /* ──────────────────────────
+     FAQ Accordion
+     ────────────────────────── */
+  const faqItems = document.querySelectorAll('.faq-item');
+  faqItems.forEach(function(item){
+    const q = item.querySelector('.faq-question');
+    q.addEventListener('click', function(){
+      const isOpen = item.classList.contains('open');
+      // Close all
+      faqItems.forEach(function(i){ i.classList.remove('open') });
+      if(!isOpen) item.classList.add('open');
+    });
+    q.addEventListener('keydown', function(e){
+      if(e.key === 'Enter' || e.key === ' '){
+        e.preventDefault();
+        q.click();
+      }
+    });
+  });
+
+  /* ──────────────────────────
+     Process Timeline
+     ────────────────────────── */
+  const processTimeline = document.getElementById('processTimeline');
+  const processLineFill = document.getElementById('processLineFill');
+  const processSteps = processTimeline ? processTimeline.querySelectorAll('.process-step') : [];
+
+  const processObserver = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if(entry.isIntersecting){
+        entry.target.classList.add('active');
+        // Calculate fill percentage
+        const activeSteps = processTimeline.querySelectorAll('.process-step.active');
+        const pct = (activeSteps.length / processSteps.length) * 100;
+        if(processLineFill) processLineFill.style.height = pct + '%';
+      }
+    });
+  }, {threshold: 0.5});
+
+  processSteps.forEach(function(step){ processObserver.observe(step) });
+
+})();
+</script>
+</body>
+</html>
